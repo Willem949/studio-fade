@@ -120,7 +120,7 @@ const CONTENU = {
     { prenom: "Marvin", photo: "mains-ciseaux.webp", alt: "Des ciseaux coupent une mèche tenue entre deux doigts",
       specialite: "Ciseaux, cheveux longs et tresses",
       texte: "Si vous voulez garder de la longueur, demandez Marvin. Pour les tresses, prévenez-le la veille." },
-    { prenom: "Enzo", photo: "mains-rasoir.webp", alt: "Un barbier rase un client allongé, au coupe-chou",
+    { prenom: "Enzo", photo: "mains-rasoir.webp", alt: "Rasage de la barbe au coupe-chou, mousse sur la joue",
       specialite: "Barbe et rasage",
       texte: "Serviette chaude, mousse, coupe-chou. Comptez une demi-heure, et coupez votre téléphone." },
   ],
@@ -133,14 +133,14 @@ const CONTENU = {
   // « alt » décrit l'image aux personnes aveugles et à Google.
   // Demander l'accord du client photographié, surtout si l'on voit son visage.
   galerie: [
-    { fichier: "peigne.webp",   format: "paysage",  alt: "Tondeuse au peigne sur une coupe courte" },
-    { fichier: "cape.webp",     format: "portrait", alt: "Client souriant sous une cape rayée rouge, blanche et bleue" },
-    { fichier: "fauteuil.webp", format: "portrait", alt: "Barbier au travail devant un grand miroir noir" },
-    { fichier: "nuque.webp",    format: "paysage",  alt: "Finition de la nuque à la tondeuse" },
-    { fichier: "finition.webp", format: "paysage",  alt: "Le barbier remet les côtés en place avec les mains" },
-    { fichier: "miroir.webp",   format: "portrait", alt: "Client face au miroir, coupe terminée" },
-    { fichier: "sechage.webp",  format: "portrait", alt: "Séchage au sèche-cheveux" },
-    { fichier: "barbe.webp",    format: "paysage",  alt: "Client barbu, coiffage en cours" },
+    { fichier: "peigne.webp",     format: "paysage",  alt: "Tondeuse au peigne sur une coupe courte" },
+    { fichier: "guitare.webp",    format: "portrait", alt: "Client qui joue de la guitare électrique dans le fauteuil" },
+    { fichier: "trace.webp",      format: "portrait", alt: "Contour de l’oreille tracé au rasoir sur un dégradé" },
+    { fichier: "nuque.webp",      format: "paysage",  alt: "Finition de la nuque à la tondeuse" },
+    { fichier: "salon-noir.webp", format: "paysage",  alt: "Le salon de nuit, lampes noires et sol en mosaïque" },
+    { fichier: "cape.webp",       format: "portrait", alt: "Client souriant sous une cape rayée rouge, blanche et bleue" },
+    { fichier: "fauteuil.webp",   format: "portrait", alt: "Barbier au travail devant un grand miroir noir" },
+    { fichier: "finition.webp",   format: "paysage",  alt: "Le barbier remet les côtés en place avec les mains" },
   ],
 
 
