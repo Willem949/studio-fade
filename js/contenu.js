@@ -26,9 +26,9 @@ const CONTENU = {
   email: "willemkraiem@gmail.com",     // reçoit les demandes ; "" = pas d'e-mail
 
   adresse: {
-    rue: "Rue Saint-Denis",
-    codePostal: "92700",
-    ville: "Colombes",
+    rue: "Rue Oberkampf",
+    codePostal: "75011",
+    ville: "Paris",
   },
 
   // Laisser "" pour que le lien soit créé à partir de l'adresse,
@@ -36,8 +36,8 @@ const CONTENU = {
   lienGoogleMaps: "",
 
   acces: [
-    "Gare de Colombes (Transilien J) à quelques minutes à pied",
-    "En plein centre-ville, dans la rue commerçante",
+    "Métro Parmentier (ligne 3) ou Oberkampf (lignes 5 et 9)",
+    "À un quart d’heure à pied de la place de la République",
   ],
 
   // Nom du compte, sans le @. Exemple : "studiofade"
@@ -46,7 +46,7 @@ const CONTENU = {
 
   // --------------------------------------------- Réservation en ligne ---
   // Coller ici la page Planity, Treatwell, Booksy… du salon.
-  // Exemple : "https://www.planity.com/nom-du-salon-92700-colombes"
+  // Exemple : "https://www.planity.com/nom-du-salon-75011-paris"
   // Vide + vrai client : le bouton disparaît, le formulaire reste.
   lienReservation: "",
 
