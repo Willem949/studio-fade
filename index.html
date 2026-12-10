@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- ✏️ À MODIFIER : titre et description affichés dans Google.
+       Titre : 60 caractères maximum, avec le métier et la ville.
+       Description : 155 caractères maximum. -->
+  <title>Studio Fade | Barbier à Colombes (92), coupe et barbe</title>
+  <meta name="description" content="Barber shop à Colombes (92) : dégradé, coupe homme, taille de barbe, coupe enfant et soins. Tarifs, horaires et rendez-vous en ligne, ou venez sans rendez-vous.">
+
+  <!-- ✏️ À MODIFIER : adresse du site (3 lignes : canonical, og:url, og:image)
+       et aperçu affiché quand on partage le lien sur WhatsApp, Instagram… -->
+  <link rel="canonical" href="https://willem949.github.io/studio-fade/">
+  <meta property="og:url" content="https://willem949.github.io/studio-fade/">
+  <meta property="og:image" content="https://willem949.github.io/studio-fade/images/partage.jpg">
+  <meta property="og:title" content="Studio Fade, barbier à Colombes">
+  <meta property="og:description" content="Dégradés, coupes et barbes. Avec ou sans rendez-vous.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#0c0b0a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Les données Schema.org du salon sont créées par js/site.js à partir de
+       js/contenu.js : elles correspondent donc toujours à la page. -->
+  <script src="js/contenu.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ======================================================== EN-TÊTE === -->
+  <header class="entete">
+    <div class="largeur entete-ligne">
+      <a class="logo" href="#accueil" data-texte="nom">Studio Fade</a>
+      <button id="bouton-menu" class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="bouton-menu-traits" aria-hidden="true"></span>Menu
+      </button>
+      <nav id="menu" class="menu" aria-label="Menu principal">
+        <a href="#prestations">Tarifs</a>
+        <a href="#equipe">L’équipe</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#avis">Avis</a>
+        <a href="#infos">Horaires et accès</a>
+        <a class="menu-rdv" href="#rendez-vous">Prendre rendez-vous</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ====================================================== ACCUEIL === -->
+    <section id="accueil" class="accueil">
+      <div class="largeur accueil-grille">
+        <div class="accueil-texte">
+          <!-- Le grand nom vient de « grandTitre » dans js/contenu.js -->
+          <h1 id="grand-titre" class="grand-titre"><span class="ligne-large">Studio</span> <span class="ligne-haute fondu">Fade</span></h1>
+          <!-- ✏️ À MODIFIER : phrase d'accroche -->
+          <p class="accroche">Dégradés nets, barbes bien taillées. Votre barbier au centre de&nbsp;Colombes.</p>
+          <div id="accueil-boutons" class="boutons">
+            <a class="bouton bouton-plein" href="#rendez-vous">Prendre rendez-vous</a>
+            <a class="bouton bouton-contour" href="#infos" data-lien="telephone">Appeler</a>
+          </div>
+          <p class="statut" data-statut></p>
+        </div>
+
+        <!-- Image détourée (fond transparent). Pour une vraie photo :
+             remplacer images/accueil.webp, portrait 800 × 1000 px. -->
+        <div class="accueil-image">
+          <img src="images/accueil.webp" alt="" width="800" height="1000" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <noscript>
+      <p class="sans-js">Activez JavaScript dans votre navigateur pour voir les tarifs, les horaires et le formulaire de rendez-vous.</p>
+    </noscript>
+
+    <!-- ================================================== PRESTATIONS === -->
+    <!-- Prestations, durées et prix : à modifier dans js/contenu.js -->
+    <section id="prestations" class="section">
+      <div class="largeur">
+        <div class="titre-section">
+          <h2>Prestations et tarifs</h2>
+          <p>Choisissez une prestation pour préparer votre rendez-vous.</p>
+        </div>
+        <div id="prestations-liste"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= ÉQUIPE === -->
+    <!-- Prénoms, spécialités et photos : à modifier dans js/contenu.js -->
+    <section id="equipe" class="section section-filet">
+      <div class="largeur">
+        <div class="titre-section">
+          <h2>L’équipe</h2>
+        </div>
+        <ul id="equipe-liste" class="equipe-liste" role="list"></ul>
+      </div>
+    </section>
+
+    <!-- ====================================================== GALERIE === -->
+    <!-- Photos : à modifier dans js/contenu.js -->
+    <section id="galerie" class="section section-filet">
+      <div class="largeur">
+        <div class="titre-section">
+          <h2>Sorti du fauteuil</h2>
+          <p data-si-instagram>D’autres coupes sur <a data-lien="instagram" href="#galerie">Instagram</a>.</p>
+        </div>
+        <ul id="galerie-liste" class="galerie-liste" role="list"></ul>
+      </div>
+    </section>
+
+    <!-- ========================================================= AVIS === -->
+    <!-- Vrais avis Google : à recopier dans js/contenu.js -->
+    <section id="avis" class="section section-filet">
+      <div class="largeur">
+        <div class="titre-section">
+          <h2>Avis clients</h2>
+          <p id="avis-resume"></p>
+        </div>
+        <ul id="avis-liste" class="avis-liste" role="list"></ul>
+        <div class="boutons">
+          <a class="bouton bouton-contour" data-lien="donnerAvis" href="#avis">Donner mon avis sur Google</a>
+          <a class="lien" data-lien="ficheAvis" href="#avis">Lire tous les avis</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ HORAIRES ET ACCÈS === -->
+    <!-- Horaires et adresse : à modifier dans js/contenu.js -->
+    <section id="infos" class="infos">
+      <div class="frange" aria-hidden="true"></div>
+      <div class="largeur infos-grille section">
+        <div>
+          <h2>Horaires</h2>
+          <p class="statut" data-statut></p>
+          <table>
+            <caption class="invisible">Horaires d’ouverture de la semaine</caption>
+            <tbody id="horaires"></tbody>
+          </table>
+        </div>
+        <div>
+          <h2>Nous trouver</h2>
+          <address>
+            <span data-texte="rue"></span><br>
+            <span data-texte="ville"></span>
+          </address>
+          <ul id="acces" class="acces"></ul>
+          <a class="bouton bouton-noir" data-lien="maps" href="#infos">Itinéraire sur Google Maps</a>
+          <!-- ✏️ À MODIFIER si le salon ne reçoit que sur rendez-vous -->
+          <p class="sans-rdv"><strong>Avec ou sans rendez-vous.</strong> Passez quand vous voulez, on vous prend dès qu’un fauteuil se libère. Le samedi, mieux vaut réserver.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================== RENDEZ-VOUS === -->
+    <section id="rendez-vous" class="section rdv">
+      <div class="largeur rdv-grille">
+        <div class="rdv-texte">
+          <h2>Prendre rendez-vous</h2>
+          <!-- Lien Planity (ou autre) : « lienReservation » dans js/contenu.js -->
+          <div class="rdv-en-ligne" data-bloc="reservation">
+            <p>Voyez les créneaux libres et réservez en quelques secondes.</p>
+            <a class="bouton bouton-plein" data-lien="reservation" href="#formulaire">Réserver en ligne</a>
+          </div>
+          <p>Vous préférez écrire&nbsp;? Remplissez le formulaire&nbsp;: votre message s’ouvre tout prêt, il ne reste qu’à l’envoyer.</p>
+          <p>C’est pour aujourd’hui&nbsp;? Appelez le <a class="telephone" data-lien="telephone" href="#infos"><span data-texte="telephone"></span></a>.</p>
+        </div>
+
+        <div class="rdv-carte">
+          <form id="formulaire" class="formulaire">
+            <div class="champ champ-large">
+              <label for="prestation">Prestation</label>
+              <select id="prestation" name="prestation" required aria-describedby="erreur-prestation"></select>
+              <p class="erreur" id="erreur-prestation"></p>
+            </div>
+            <div class="champ">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required aria-describedby="erreur-date">
+              <p class="erreur" id="erreur-date"></p>
+            </div>
+            <div class="champ">
+              <label for="heure">Heure</label>
+              <select id="heure" name="heure" required aria-describedby="erreur-heure"></select>
+              <p class="erreur" id="erreur-heure"></p>
+            </div>
+            <div class="champ">
+              <label for="barbier">Barbier</label>
+              <select id="barbier" name="barbier"></select>
+            </div>
+            <div class="champ">
+              <label for="nom">Nom</label>
+              <input id="nom" name="nom" type="text" autocomplete="name" maxlength="80" required aria-describedby="erreur-nom">
+              <p class="erreur" id="erreur-nom"></p>
+            </div>
+            <fieldset id="choix-envoi" class="champ-large choix">
+              <legend>Envoyer ma demande par</legend>
+              <label><input type="radio" name="envoi" value="sms" checked> SMS</label>
+              <label><input type="radio" name="envoi" value="email"> E-mail</label>
+            </fieldset>
+            <!-- Demandé seulement par e-mail : par SMS, le salon a déjà le numéro -->
+            <div id="champ-telephone" class="champ champ-large">
+              <label for="telephone">Votre téléphone</label>
+              <input id="telephone" name="telephone" type="tel" autocomplete="tel" maxlength="25" aria-describedby="erreur-telephone">
+              <p class="erreur" id="erreur-telephone"></p>
+            </div>
+            <button class="bouton bouton-plein champ-large" type="submit">Préparer le message</button>
+          </form>
+
+          <!-- Affiché après validation, utile si aucune application ne s'ouvre -->
+          <div id="confirmation" class="confirmation" tabindex="-1" role="status" hidden>
+            <h3 id="confirmation-titre"></h3>
+            <p>Envoyez-le depuis votre messagerie. Le rendez-vous est pris dès que nous vous avons répondu.</p>
+            <p>Rien ne s’est ouvert&nbsp;? Copiez ce message et envoyez-le à <strong id="confirmation-destinataire"></strong>.</p>
+            <label class="invisible" for="confirmation-message">Votre message</label>
+            <textarea id="confirmation-message" rows="10" readonly></textarea>
+            <button id="copier" class="bouton bouton-contour" type="button">Copier le message</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================== PIED DE PAGE === -->
+  <footer class="pied">
+    <div class="largeur pied-grille">
+      <p class="pied-nom" data-texte="nom">Studio Fade</p>
+      <p>
+        <span data-texte="rue"></span><br><span data-texte="ville"></span>
+      </p>
+      <ul role="list">
+        <li><a data-lien="telephone" href="#infos"><span data-texte="telephone"></span></a></li>
+        <li data-si-instagram><a data-lien="instagram" href="#galerie">Instagram</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+      <p class="pied-bas">
+        © <span data-texte="annee"></span> <span data-texte="nom"></span>
+        <span data-demonstration hidden>Site de démonstration&nbsp;: ce salon et son équipe sont fictifs, les images sont des illustrations.</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Boutons toujours accessibles au pouce (téléphone uniquement) -->
+  <div id="barre-action" class="barre-action cachee">
+    <a class="bouton bouton-contour" data-lien="telephone" href="#infos">Appeler</a>
+    <a class="bouton bouton-plein" href="#rendez-vous">Rendez-vous</a>
+  </div>
+
+  <!-- Explication des liens pas encore configurés (démonstration) -->
+  <p id="info-demo" class="info-demo" role="status"></p>
+</body>
+</html>

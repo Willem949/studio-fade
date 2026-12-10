@@ -1,0 +1,600 @@
+/* ==========================================================================
+   STYLE DU SITE
+   Écrit d'abord pour le téléphone ; les blocs « @media (min-width…) »
+   adaptent ensuite la page aux tablettes et aux ordinateurs.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ Police
+   Archivo, hébergée avec le site : plus rapide, et aucune donnée de visiteur
+   n'est transmise à Google. Un seul fichier couvre toutes les graisses (400 à
+   900) et toutes les largeurs (62 % étroit, 125 % large). */
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo.woff2") format("woff2");
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* ------------------------------------------- ✏️ Couleurs et réglages -----
+   Changer ces valeurs suffit pour donner une autre ambiance au site. */
+:root {
+  --noir: #0c0b0a;
+  --charbon: #1a1815;       /* panneaux, cadres */
+  --filet: #38332c;         /* traits de séparation */
+  --ivoire: #efe8da;        /* texte principal, section claire */
+  --gris: #b3a998;          /* texte secondaire sur fond noir */
+  --or: #cfa44a;            /* boutons, prix, accents */
+  --or-clair: #e2bd6b;
+  --brun: #5c5140;          /* texte secondaire sur fond clair */
+  --vert: #7fc98b;          /* « ouvert » */
+  --erreur: #ff9d86;
+
+  --police: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --entete: 4rem;           /* hauteur de l'en-tête */
+  --arrondi: 3px;
+
+  /* Motif signature : des poils qui s'effilent, comme un dégradé */
+  --poils: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 200' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V101H0ZM0 100h4L2 148ZM4 100h4L6 180ZM8 100h4L10 157ZM12 100h4L14 139ZM16 100h4L18 146ZM20 100h4L22 164ZM24 100h4L26 158ZM28 100h4L30 156ZM32 100h4L34 193ZM36 100h4L38 181ZM40 100h4L42 156ZM44 100h4L46 184ZM48 100h4L50 141ZM52 100h4L54 179ZM56 100h4L58 178ZM60 100h4L62 150ZM64 100h4L66 169ZM68 100h4L70 193ZM72 100h4L74 147ZM76 100h4L78 166ZM80 100h4L82 143ZM84 100h4L86 163ZM88 100h4L90 173ZM92 100h4L94 157ZM96 100h4L98 168ZM100 100h4L102 187ZM104 100h4L106 175ZM108 100h4L110 139ZM112 100h4L114 158ZM116 100h4L118 163ZM120 100h4L122 195ZM124 100h4L126 177ZM128 100h4L130 191ZM132 100h4L134 197ZM136 100h4L138 169ZM140 100h4L142 143ZM144 100h4L146 182ZM148 100h4L150 166ZM152 100h4L154 158ZM156 100h4L158 160ZM160 100h4L162 193ZM164 100h4L166 175ZM168 100h4L170 158ZM172 100h4L174 170ZM176 100h4L178 149ZM180 100h4L182 180ZM184 100h4L186 158ZM188 100h4L190 166ZM192 100h4L194 183ZM196 100h4L198 192ZM200 100h4L202 153ZM204 100h4L206 173ZM208 100h4L210 153ZM212 100h4L214 196ZM216 100h4L218 143ZM220 100h4L222 162ZM224 100h4L226 170ZM228 100h4L230 167ZM232 100h4L234 190ZM236 100h4L238 158Z'/%3E%3C/svg%3E");
+}
+
+/* -------------------------------------------------------------------- Base */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--entete);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--noir);
+  color: var(--ivoire);
+  font: 400 1.0625rem/1.55 var(--police);
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, ul, figure, blockquote, fieldset { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.25em; }
+address { font-style: normal; }
+
+/* Titres : capitales étroites et grasses */
+h1, h2, h3, .logo, .pied-nom, .prestation-nom, .prestation-prix {
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+h2 {
+  font-size: clamp(3rem, 2rem + 5vw, 5.5rem);
+  text-wrap: balance;
+}
+
+/* L'attribut « hidden » doit toujours l'emporter */
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid var(--or-clair);
+  outline-offset: 3px;
+}
+
+.largeur {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+.section { padding-block: clamp(4rem, 3rem + 5vw, 7.5rem); }
+.section-filet { border-top: 1px solid var(--filet); }
+
+.titre-section { margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+.titre-section p { margin-top: 1rem; color: var(--gris); }
+
+/* Lisible par les lecteurs d'écran uniquement */
+.invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.evitement {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--ivoire);
+  color: var(--noir);
+  transform: translateY(-200%);
+}
+.evitement:focus { transform: none; }
+.sans-js { padding: 2rem 1.25rem; text-align: center; background: var(--charbon); }
+
+/* ----------------------------------------------------------------- Boutons */
+.boutons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--arrondi);
+  font: 700 1.0625rem/1.2 var(--police);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.bouton:active { transform: translateY(1px); }
+.bouton-plein { background: var(--or); color: var(--noir); }
+.bouton-contour { border-color: var(--gris); background: none; color: var(--ivoire); }
+.bouton-noir { background: var(--noir); color: var(--ivoire); }
+.lien { padding-block: 0.75rem; }
+
+@media (hover: hover) {
+  .bouton-plein:hover { background: var(--ivoire); }
+  .bouton-contour:hover { border-color: var(--ivoire); background: var(--ivoire); color: var(--noir); }
+  .bouton-noir:hover { background: var(--brun); }
+  .lien:hover, .pied a:hover { color: var(--or-clair); }
+}
+
+/* ----------------------------------------------- Le dégradé « fondu » ----
+   Le haut des lettres est plein, le bas s'effile. L'animation fait monter le
+   dégradé, comme un passage de tondeuse. */
+.fondu {
+  -webkit-mask: var(--poils) 0 60% / 1.1em 200% repeat-x;
+          mask: var(--poils) 0 60% / 1.1em 200% repeat-x;
+  transition: -webkit-mask-position 1.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+              mask-position 1.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.fondu.en-attente { -webkit-mask-position: 0 0; mask-position: 0 0; }
+
+@keyframes tondeuse {
+  from { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+
+/* ----------------------------------------------------------------- En-tête */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--noir);
+  border-bottom: 1px solid var(--filet);
+}
+.entete-ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--entete);
+}
+.logo { font-size: 1.75rem; text-decoration: none; padding-block: 0.5rem; }
+
+.bouton-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  margin-right: -0.5rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 1rem var(--police);
+  cursor: pointer;
+}
+.bouton-menu-traits {
+  width: 1.375rem;
+  height: 0.625rem;
+  border-block: 2px solid var(--or);
+  transition: height 0.2s;
+}
+[aria-expanded="true"] .bouton-menu-traits { height: 2px; }
+
+.menu {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: grid;
+  max-height: calc(100dvh - var(--entete));
+  overflow-y: auto;
+  padding: 0.5rem 1.25rem 1.5rem;
+  background: var(--noir);
+  border-bottom: 1px solid var(--filet);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+.menu.ouvert { visibility: visible; opacity: 1; transform: none; }
+.menu a {
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--filet);
+  font-weight: 600;
+  text-decoration: none;
+}
+.menu .menu-rdv { border: 0; color: var(--or-clair); }
+
+@media (min-width: 60rem) {
+  .bouton-menu { display: none; }
+  .menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .menu a { padding-block: 0.625rem; border: 0; font-size: 1rem; }
+  .menu a:hover { color: var(--or-clair); }
+  .menu .menu-rdv {
+    padding-inline: 1rem;
+    border-radius: var(--arrondi);
+    background: var(--or);
+    color: var(--noir);
+  }
+  .menu .menu-rdv:hover { background: var(--ivoire); color: var(--noir); }
+}
+
+/* ----------------------------------------------------------------- Accueil */
+.accueil { overflow: hidden; }
+.accueil-grille {
+  display: grid;
+  grid-template-rows: auto minmax(13rem, 1fr);
+  min-height: calc(100svh - var(--entete));
+  padding-top: 1.75rem;
+}
+.accueil-texte { position: relative; z-index: 1; }
+
+/* « cqw » = largeur de la colonne. js/site.js calcule --taille pour que chaque
+   mot la remplisse ; les valeurs ci-dessous sont celles de « Studio Fade ». */
+.grand-titre { container-type: inline-size; }
+.grand-titre span { display: block; width: 100%; white-space: nowrap; }
+.ligne-large {
+  --taille: 19.47;
+  font-size: calc(var(--taille) * 1cqw);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.8;
+}
+.ligne-haute {
+  --taille: 53.14;
+  font-size: calc(var(--taille) * 1cqw);
+  font-weight: 900;
+  line-height: 0.78;
+  margin-top: 0.02em;
+  color: var(--or);
+  animation: tondeuse 1.5s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.accroche {
+  max-width: 24em;
+  margin-block: 1.25rem;
+  font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.5rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.accueil .boutons { gap: 0.75rem; }
+.accueil .bouton { flex: 1 1 auto; }
+
+.statut { display: flex; align-items: center; gap: 0.625rem; margin-top: 1rem; font-weight: 600; }
+.statut::before {
+  content: "";
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+}
+.statut.ouvert::before { border-color: var(--vert); background: var(--vert); }
+
+/* La nuque, éclairée par un halo doré. Le bas est coupé par la section. */
+.accueil-image { position: relative; min-height: 0; margin-inline: -1.25rem; }
+.accueil-image::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% 0;
+  background: radial-gradient(closest-side, #8a6a3099, transparent);
+}
+.accueil-image img {
+  position: absolute;
+  inset: -1rem 0 0;
+  width: 100%;
+  height: calc(100% + 1rem);
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+@media (min-width: 60rem) {
+  .accueil-grille {
+    grid-template: 1fr / minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 2rem;
+    min-height: min(calc(100svh - var(--entete)), 56rem);
+    padding-top: 0;
+  }
+  .accueil-texte { align-self: center; padding-block: 2.5rem; }
+  .accroche { margin-block: 1.75rem; }
+  .accueil .bouton { flex: none; }
+  .accueil-image { margin-inline: 0 -2rem; }
+  .accueil-image::before { inset: 0 -25%; }
+  .accueil-image img {
+    inset: 0;
+    height: 100%;
+    object-position: 50% 30%;
+    /* les épaules se perdent dans le noir au lieu d'être coupées net */
+    -webkit-mask: linear-gradient(90deg, transparent, #000 22% 78%, transparent);
+            mask: linear-gradient(90deg, transparent, #000 22% 78%, transparent);
+  }
+}
+
+/* ------------------------------------------------- Prestations et tarifs */
+.categorie + .categorie { margin-top: 3rem; }
+.categorie h3 { margin-bottom: 0.75rem; font-size: 1.75rem; color: var(--or); }
+.categorie li { border-top: 1px solid var(--filet); }
+.categorie li:last-child { border-bottom: 1px solid var(--filet); }
+
+.prestation {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.375rem 1.25rem;
+  align-items: baseline;
+  padding-block: 1.125rem;
+  text-decoration: none;
+  transition: background-color 0.2s, padding 0.2s;
+}
+.prestation-nom { font-size: 1.75rem; font-weight: 700; }
+.prestation-prix { grid-area: 1 / 2; font-size: 1.75rem; text-align: right; }
+.prestation-detail { color: var(--gris); }
+.prestation-duree { color: var(--gris); text-align: right; white-space: nowrap; }
+.prestation-detail, .prestation-duree { font-size: 1rem; line-height: 1.4; }
+
+@media (min-width: 60rem) {
+  .categorie { display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; }
+  .categorie h3 { padding-top: 1.25rem; font-size: 2.25rem; }
+  .prestation { grid-template-columns: 17rem 1fr 5rem 5rem; padding-block: 1.25rem; }
+  .prestation-nom, .prestation-prix { font-size: 2rem; }
+  .prestation-prix { grid-area: auto; }
+}
+@media (hover: hover) {
+  .prestation:hover { padding-inline: 1rem; background: var(--charbon); }
+  .prestation:hover .prestation-prix { color: var(--or); }
+}
+
+/* ------------------------------------------------------------------ Équipe */
+.equipe-liste { display: grid; gap: 2rem; }
+.barbier { display: grid; grid-template-columns: 2fr 3fr; gap: 1.25rem; align-items: center; }
+.barbier-photo {
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--charbon);
+  container-type: size;
+}
+.barbier-photo img { width: 100%; height: 100%; object-fit: cover; }
+/* Initiale affichée tant qu'il n'y a pas de photo */
+.barbier-photo .fondu {
+  color: var(--ivoire);
+  font-size: 92cqh;
+  font-weight: 900;
+  font-stretch: 62%;
+  line-height: 0.8;
+  -webkit-mask-size: 0.5em 200%;
+          mask-size: 0.5em 200%;
+}
+.barbier h3 { font-size: 2.25rem; }
+.barbier-specialite { margin-block: 0.375rem 0.5rem; color: var(--or-clair); font-weight: 600; line-height: 1.35; }
+.barbier-specialite + p { color: var(--gris); font-size: 1rem; line-height: 1.5; }
+
+@media (min-width: 48rem) {
+  .equipe-liste { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .barbier { grid-template-columns: 1fr; align-content: start; }
+  .barbier h3 { font-size: 2.75rem; }
+}
+
+/* ----------------------------------------------------------------- Galerie */
+.galerie-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 0.75rem; }
+.galerie-cadre { overflow: hidden; background: var(--charbon); }
+.galerie-cadre img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.galerie-liste figcaption { margin-top: 0.625rem; font-size: 1rem; font-weight: 600; line-height: 1.3; }
+
+@media (min-width: 48rem) {
+  .galerie-liste { grid-template-columns: repeat(3, 1fr); gap: 2rem 1.25rem; }
+}
+@media (hover: hover) {
+  .galerie-liste li:hover img { transform: scale(1.04); }
+}
+
+/* -------------------------------------------------------------------- Avis */
+.avis-liste { display: grid; gap: 1rem; }
+.avis-liste:not(:empty) { margin-bottom: 2rem; }
+.avis { padding: 1.5rem; background: var(--charbon); }
+.etoiles { color: var(--filet); font-size: 1.25rem; letter-spacing: 0.1em; line-height: 1; }
+.etoiles-pleines { color: var(--or); }
+.avis blockquote { margin-block: 1rem; }
+.avis-auteur { color: var(--gris); font-size: 1rem; }
+.avis-vide {
+  display: grid;
+  align-content: space-between;
+  gap: 2rem;
+  background: none;
+  border: 1px dashed #6b6252;
+  color: var(--gris);
+}
+.avis-vide .etoiles { color: #6b6252; }
+
+@media (min-width: 48rem) {
+  .avis-liste { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+  .avis-vide { min-height: 12rem; }
+}
+
+/* ------------------------------------------------------ Horaires et accès */
+.infos { background: var(--ivoire); color: var(--noir); }
+.infos :focus-visible { outline-color: var(--noir); }
+/* Le noir du dessus s'effile sur le fond clair */
+.frange {
+  height: clamp(5rem, 12vw, 9rem);
+  margin-top: -1px;
+  background: var(--noir);
+  -webkit-mask: var(--poils) 50% 100% / 15rem 200% repeat-x;
+          mask: var(--poils) 50% 100% / 15rem 200% repeat-x;
+}
+.infos-grille { display: grid; gap: 3.5rem; padding-top: 2.5rem; }
+.infos .statut { margin-block: 1.25rem; }
+.infos .statut.ouvert::before { border-color: #2c7a3c; background: #2c7a3c; }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding-block: 0.75rem; border-top: 1px solid #c9bfab; text-align: left; vertical-align: top; }
+th { font-weight: 400; }
+td { text-align: right; }
+td span { display: block; }
+.aujourdhui th, .aujourdhui td { font-weight: 800; border-top: 2px solid var(--noir); }
+
+.infos address { margin-top: 1.25rem; font-size: 1.375rem; font-weight: 700; line-height: 1.35; }
+.acces { margin-block: 1rem 1.5rem; color: var(--brun); }
+.acces li + li { margin-top: 0.25rem; }
+.sans-rdv { margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid var(--noir); }
+.sans-rdv strong { display: block; margin-bottom: 0.25rem; font-size: 1.375rem; font-weight: 800; }
+
+@media (min-width: 60rem) {
+  .infos-grille { grid-template-columns: 1fr 1fr; gap: 6rem; padding-top: 3rem; }
+}
+
+/* ------------------------------------------------------------- Rendez-vous */
+.rdv-grille { display: grid; gap: 2.5rem; }
+.rdv-texte p { margin-top: 1.25rem; max-width: 34em; }
+.rdv-en-ligne { margin-block: 1.25rem 2rem; }
+.rdv-en-ligne .bouton { margin-top: 1.25rem; }
+.telephone { color: var(--or-clair); font-weight: 700; white-space: nowrap; }
+
+.rdv-carte { padding: 1.5rem 1.25rem; background: var(--charbon); }
+.formulaire { display: grid; gap: 1.25rem; }
+.champ { display: grid; gap: 0.375rem; align-content: start; min-width: 0; }
+.champ label, .choix legend { font-weight: 600; font-size: 1rem; }
+.champ input, .champ select, .confirmation textarea {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid #857a68;
+  border-radius: var(--arrondi);
+  background-color: var(--noir);
+  color: var(--ivoire);
+  font: 400 1.0625rem/1.4 var(--police);
+}
+.champ input[type="date"] { -webkit-appearance: none; appearance: none; }
+.champ input::-webkit-date-and-time-value { text-align: left; }
+.champ select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.5rem;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23cfa44a' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.75rem;
+}
+.champ select:disabled { color: var(--gris); }
+.champ [aria-invalid="true"] { border: 2px solid var(--erreur); }
+.erreur { color: var(--erreur); font-size: 1rem; line-height: 1.35; }
+.erreur:empty { display: none; }
+
+.choix { display: flex; flex-wrap: wrap; gap: 0 1.75rem; padding: 0; border: 0; }
+.choix legend { padding: 0; }
+.choix label { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; cursor: pointer; }
+.choix input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--or); }
+
+.confirmation { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--filet); scroll-margin-top: 6rem; }
+.confirmation:focus { outline: none; }
+.confirmation h3 { font-size: 2rem; }
+.confirmation p { margin-top: 0.75rem; overflow-wrap: anywhere; }
+.confirmation textarea { margin-block: 1rem; resize: vertical; }
+
+@media (min-width: 36rem) {
+  .rdv-carte { padding: 2rem; }
+  .formulaire { grid-template-columns: 1fr 1fr; }
+  .champ-large { grid-column: 1 / -1; }
+}
+@media (min-width: 60rem) {
+  .rdv-grille { grid-template-columns: 1fr 1.15fr; gap: 5rem; align-items: start; }
+  .rdv-carte { padding: 2.5rem; }
+}
+
+/* ------------------------------------------------------------ Pied de page */
+.pied { padding-block: 3rem; border-top: 1px solid var(--filet); color: var(--gris); }
+.pied-grille { display: grid; gap: 1.5rem; }
+.pied-nom { color: var(--ivoire); font-size: 2.5rem; }
+.pied li a { display: inline-block; padding-block: 0.5rem; }
+.pied-bas { font-size: 1rem; }
+.pied-bas [data-demonstration] { display: block; margin-top: 0.25rem; }
+
+@media (min-width: 60rem) {
+  .pied-grille { grid-template-columns: 1fr 1fr auto; align-items: start; }
+  .pied ul { display: flex; gap: 2rem; }
+  .pied li a { padding-block: 0; }
+  .pied-bas { grid-column: 1 / -1; }
+}
+
+/* ------------------------------- Barre « Appeler / Rendez-vous » (mobile) */
+.barre-action {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 0.625rem;
+  padding: 0.625rem 1.25rem calc(0.625rem + env(safe-area-inset-bottom));
+  background: var(--noir);
+  border-top: 1px solid var(--filet);
+  transition: transform 0.25s, visibility 0.25s;
+}
+.barre-action .bouton { min-height: 3rem; padding-inline: 0.5rem; }
+.barre-action.cachee { transform: translateY(100%); visibility: hidden; }
+@media (min-width: 60rem) { .barre-action { display: none; } }
+
+/* ------------------------------------- Message des liens à configurer ---- */
+.info-demo {
+  position: fixed;
+  inset: auto 1.25rem calc(5.5rem + env(safe-area-inset-bottom));
+  z-index: 30;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: 1rem 1.25rem;
+  border-radius: var(--arrondi);
+  background: var(--ivoire);
+  color: var(--noir);
+  font-weight: 600;
+  line-height: 1.4;
+  box-shadow: 0 0.5rem 2rem #000a;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+.info-demo.visible { visibility: visible; opacity: 1; transform: none; }
+
+/* -------------------------------------------------------- Mentions légales */
+.texte-legal { max-width: 44rem; }
+.texte-legal h1 { font-size: clamp(3rem, 2rem + 5vw, 4.5rem); }
+.texte-legal h2 { margin-block: 2.5rem 0.75rem; font-size: 1.75rem; }
+.texte-legal p + p { margin-top: 1rem; }
+.encadre { margin-top: 1.5rem; padding: 1rem 1.25rem; background: var(--charbon); }
+
+/* ------------------------------------------------- Animations réduites ---
+   Respecte le réglage « réduire les animations » du téléphone. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

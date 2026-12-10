@@ -1,0 +1,1 @@
+Déposer ici les photos des barbiers (portrait 800 × 1000 px, moins de 200 Ko), puis indiquer leur nom dans js/contenu.js.
