@@ -78,27 +78,27 @@ const CONTENU = {
     {
       titre: "Coupes",
       liste: [
-        { nom: "Coupe homme",       duree: 30, prix: 18, description: "Ciseaux ou tondeuse, contours et coiffage" },
-        { nom: "Dégradé",           duree: 40, prix: 20, description: "Bas, moyen, haut ou à blanc, fondu à la main" },
-        { nom: "Coupe enfant",      duree: 30, prix: 14, description: "Jusqu’à 12 ans" },
-        { nom: "Contours",          duree: 15, prix: 8,  description: "Front, tempes et nuque entre deux coupes" },
-        { nom: "Tresses plaquées",  duree: 60, prix: 32, description: "Sur cheveux lavés et démêlés" },
-        { nom: "Trait au rasoir",   duree: 10, prix: 4,  description: "Un trait ou un motif simple, en plus d’une coupe" },
+        { nom: "Coupe homme",       duree: 30, prix: 14, description: "Ciseaux ou tondeuse, contours et coiffage" },
+        { nom: "Dégradé",           duree: 40, prix: 16, description: "Bas, moyen, haut ou à blanc, fondu à la main" },
+        { nom: "Coupe enfant",      duree: 30, prix: 11, description: "Jusqu’à 12 ans" },
+        { nom: "Contours",          duree: 15, prix: 6,  description: "Front, tempes et nuque entre deux coupes" },
+        { nom: "Tresses plaquées",  duree: 60, prix: 26, description: "Sur cheveux lavés et démêlés" },
+        { nom: "Trait au rasoir",   duree: 10, prix: 3,  description: "Un trait ou un motif simple, en plus d’une coupe" },
       ],
     },
     {
       titre: "Barbe",
       liste: [
-        { nom: "Coupe + barbe",       duree: 60, prix: 28, description: "Dégradé compris, barbe taillée et contours au rasoir" },
-        { nom: "Taille de barbe",     duree: 20, prix: 12, description: "Mise en forme, contours et huile" },
-        { nom: "Rasage à l’ancienne", duree: 30, prix: 18, description: "Serviette chaude, mousse au blaireau, coupe-chou" },
+        { nom: "Coupe + barbe",       duree: 60, prix: 22, description: "Dégradé compris, barbe taillée et contours au rasoir" },
+        { nom: "Taille de barbe",     duree: 20, prix: 10, description: "Mise en forme, contours et huile" },
+        { nom: "Rasage à l’ancienne", duree: 30, prix: 14, description: "Serviette chaude, mousse au blaireau, coupe-chou" },
       ],
     },
     {
       titre: "Soins",
       liste: [
-        { nom: "Soin du visage",        duree: 30, prix: 20, description: "Gommage, vapeur et masque au charbon" },
-        { nom: "Shampoing et massage",  duree: 15, prix: 6,  description: "Au bac, avec massage du cuir chevelu" },
+        { nom: "Soin du visage",        duree: 30, prix: 16, description: "Gommage, vapeur et masque au charbon" },
+        { nom: "Shampoing et massage",  duree: 15, prix: 5,  description: "Au bac, avec massage du cuir chevelu" },
       ],
     },
   ],
