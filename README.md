@@ -7,11 +7,11 @@ Pour le voir, double-cliquer sur `index.html`.
 
 | Je veux changer… | Fichier |
 | --- | --- |
-| Téléphone, e-mail, adresse, horaires, prestations, prix, équipe, galerie, avis, lien Planity, Instagram | `js/contenu.js` |
-| Phrase d'accroche, titre et description Google | `index.html` (chercher `À MODIFIER`) |
+| Téléphone, e-mail, adresse, horaires, prestations, prix, équipe, photos, « bon à savoir », avis, lien Planity, Instagram | `js/contenu.js` |
+| Titre, accroche, histoire du salon, titre et description Google | `index.html` (chercher `À MODIFIER`) |
 | Société, SIREN, médiateur | `mentions-legales.html` (chercher `À MODIFIER`) |
 | Couleurs et police | `css/style.css`, bloc `:root` en haut |
-| Grande photo de l'accueil | `images/accueil.webp` (portrait 800 × 1000 px) |
+| Grande photo de l'accueil | `images/accueil.webp` (paysage, 1920 × 1280 px) |
 | Image affichée quand on partage le lien | `images/partage.jpg` (1200 × 630 px) |
 | Icône de l'onglet | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` |
 
@@ -26,8 +26,11 @@ Pour le voir, double-cliquer sur `index.html`.
 4. Remplacer `https://willem949.github.io/studio-fade/` par la nouvelle adresse,
    en haut de `index.html` (3 lignes).
 5. Réécrire les passages `À MODIFIER` des deux pages HTML.
-6. Remplacer les illustrations par des photos : `images/galerie/`,
-   `images/equipe/` et `images/accueil.webp`. Viser moins de 200 Ko par photo.
+6. Remplacer **toutes** les photos par celles du salon : `images/accueil.webp`,
+   `images/coupe-ciseaux.webp`, `images/salon/`, `images/equipe/` et
+   `images/galerie/`. Viser moins de 200 Ko par photo. Puis supprimer les crédits
+   photo dans `mentions-legales.html`. Une demi-heure de prises de vue au
+   téléphone, près de la vitrine, suffit.
 7. Coller le lien Planity dans `lienReservation`. S'il reste vide, le bouton
    « Réserver en ligne » disparaît et le formulaire suffit.
 8. Recopier de vrais avis Google dans `avis`, mot pour mot. Jamais de faux avis.

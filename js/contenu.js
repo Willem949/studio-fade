@@ -1,7 +1,7 @@
 /* ==========================================================================
    CONTENU DU SITE : c'est ici que l'on modifie presque tout.
 
-   - Coordonnées, horaires, prestations, prix, équipe, galerie, avis.
+   - Coordonnées, horaires, prestations, prix, équipe, photos, avis.
    - La page, le formulaire et les données pour Google se mettent à jour seuls.
 
    Règles à respecter :
@@ -19,10 +19,6 @@ const CONTENU = {
 
   // ---------------------------------------------------------- Coordonnées ---
   nom: "Studio Fade",
-
-  // Le nom en très grand sur l'accueil, une ou deux lignes.
-  // La taille s'adapte seule à la longueur des mots.
-  grandTitre: ["Studio", "Fade"],
 
   // Pour un vrai client : mettre le numéro et l'e-mail du salon.
   telephone: "06 67 42 18 14",              // bouton « Appeler »
@@ -78,58 +74,73 @@ const CONTENU = {
     {
       titre: "Coupes",
       liste: [
-        { nom: "Coupe homme",       duree: 30, prix: 15, description: "Ciseaux ou tondeuse, contours et coiffage" },
-        { nom: "Dégradé",           duree: 40, prix: 18, description: "Bas, moyen, haut ou à blanc, fondu à la main" },
+        { nom: "Coupe homme",       duree: 30, prix: 15, description: "Ciseaux ou tondeuse, contours compris" },
+        { nom: "Dégradé",           duree: 40, prix: 18, description: "Bas, moyen, haut ou à blanc" },
         { nom: "Coupe enfant",      duree: 30, prix: 12, description: "Jusqu’à 12 ans" },
-        { nom: "Contours",          duree: 15, prix: 7,  description: "Front, tempes et nuque entre deux coupes" },
-        { nom: "Tresses plaquées",  duree: 60, prix: 29, description: "Sur cheveux lavés et démêlés" },
-        { nom: "Trait au rasoir",   duree: 10, prix: 3,  description: "Un trait ou un motif simple, en plus d’une coupe" },
+        { nom: "Contours",          duree: 15, prix: 7,  description: "Pour tenir entre deux coupes" },
+        { nom: "Tresses plaquées",  duree: 60, prix: 29, description: "Venez cheveux lavés et démêlés" },
+        { nom: "Trait au rasoir",   duree: 10, prix: 3,  description: "En plus d’une coupe" },
       ],
     },
     {
       titre: "Barbe",
       liste: [
-        { nom: "Coupe + barbe",       duree: 60, prix: 24, description: "Dégradé compris, barbe taillée et contours au rasoir" },
-        { nom: "Taille de barbe",     duree: 20, prix: 11, description: "Mise en forme, contours et huile" },
-        { nom: "Rasage à l’ancienne", duree: 30, prix: 15, description: "Serviette chaude, mousse au blaireau, coupe-chou" },
+        { nom: "Coupe + barbe",       duree: 60, prix: 24, description: "Dégradé compris" },
+        { nom: "Taille de barbe",     duree: 20, prix: 11, description: "Contours au rasoir, huile" },
+        { nom: "Rasage à l’ancienne", duree: 30, prix: 15, description: "Serviette chaude et coupe-chou" },
       ],
     },
     {
       titre: "Soins",
       liste: [
-        { nom: "Soin du visage",        duree: 30, prix: 18, description: "Gommage, vapeur et masque au charbon" },
-        { nom: "Shampoing et massage",  duree: 15, prix: 6,  description: "Au bac, avec massage du cuir chevelu" },
+        { nom: "Soin du visage",        duree: 30, prix: 18, description: "Gommage, vapeur, masque" },
+        { nom: "Shampoing et massage",  duree: 15, prix: 6,  description: "Au bac, sans se presser" },
       ],
     },
   ],
 
 
+  // ----------------------------------------------------------- Bon à savoir ---
+  // Les questions que les clients posent vraiment. Ajouter ou retirer des lignes.
+  bonASavoir: [
+    "Le samedi après-midi, il y a du monde. Réservez, ou venez avant 11 h.",
+    "On prend la carte, le sans contact et les espèces.",
+    "Pour les petits, un parent peut rester à côté du fauteuil.",
+    "En retard ? Envoyez un SMS, on s’arrange.",
+  ],
+
+
   // -------------------------------------------------------------- L'équipe ---
-  // photo : déposer l'image dans images/equipe/ puis écrire son nom ici,
-  //         ex. "sofiane.jpg". Idéal : portrait 800 × 1000 px, < 200 Ko.
-  //         Laisser "" affiche l'initiale à la place.
+  // photo : image à déposer dans images/equipe/ (paysage, 1000 × 667 px).
+  // Ici, les mains au travail ; un portrait marche aussi.
   equipe: [
-    { prenom: "Sofiane", photo: "", specialite: "Dégradés et contours",
-      texte: "Du dégradé bas au dégradé à blanc, il prend le temps qu’il faut pour qu’aucune démarcation ne reste." },
-    { prenom: "Marvin",  photo: "", specialite: "Boucles, waves et tresses",
-      texte: "Cheveux bouclés, frisés ou crépus, il travaille la matière sans la casser." },
-    { prenom: "Enzo",    photo: "", specialite: "Barbe et rasage à l’ancienne",
-      texte: "Coupe-chou, serviette chaude et barbes bien dessinées, des plus courtes aux plus longues." },
+    { prenom: "Sofiane", photo: "mains-tondeuse.webp", alt: "Deux mains tatouées passent la tondeuse sur une nuque",
+      specialite: "Dégradés et contours",
+      texte: "Il a commencé à 16 ans, dans le garage de son oncle. Les dégradés, c’est lui. Les débats sur le match de la veille aussi." },
+    { prenom: "Marvin", photo: "mains-ciseaux.webp", alt: "Des ciseaux coupent une mèche tenue entre deux doigts",
+      specialite: "Ciseaux, cheveux longs et tresses",
+      texte: "Si vous voulez garder de la longueur, demandez Marvin. Pour les tresses, prévenez-le la veille." },
+    { prenom: "Enzo", photo: "mains-rasoir.webp", alt: "Un barbier rase un client allongé, au coupe-chou",
+      specialite: "Barbe et rasage",
+      texte: "Serviette chaude, mousse, coupe-chou. Comptez une demi-heure, et coupez votre téléphone." },
   ],
 
 
   // -------------------------------------------------------------- Galerie ---
   // Pour mettre une vraie photo : la déposer dans images/galerie/ puis changer
-  // le nom du fichier ici. Idéal : portrait 800 × 1000 px, moins de 200 Ko.
+  // le nom du fichier ici. format : "paysage" (1200 × 800) ou "portrait"
+  // (800 × 1200). Moins de 200 Ko. Garder 8 photos, dans cet ordre de formats.
   // « alt » décrit l'image aux personnes aveugles et à Google.
   // Demander l'accord du client photographié, surtout si l'on voit son visage.
   galerie: [
-    { fichier: "degrade-blanc.jpg", legende: "Dégradé haut à blanc", alt: "Nuque d’un homme, dégradé haut qui part de la peau nue" },
-    { fichier: "boucles.jpg",       legende: "Boucles et nuque fondue", alt: "Cheveux bouclés volumineux avec un dégradé bas sur la nuque" },
-    { fichier: "tresses.jpg",       legende: "Tresses plaquées",     alt: "Neuf tresses plaquées descendant vers la nuque" },
-    { fichier: "degrade-bas.jpg",   legende: "Dégradé bas",          alt: "Cheveux châtains courts avec un dégradé bas" },
-    { fichier: "waves.jpg",         legende: "Waves 360",            alt: "Cheveux courts ondulés en cercles autour de l’épi" },
-    { fichier: "trait.jpg",         legende: "Trait au rasoir",      alt: "Deux traits dessinés au rasoir dans une coupe courte" },
+    { fichier: "peigne.webp",   format: "paysage",  alt: "Tondeuse au peigne sur une coupe courte" },
+    { fichier: "cape.webp",     format: "portrait", alt: "Client souriant sous une cape rayée rouge, blanche et bleue" },
+    { fichier: "fauteuil.webp", format: "portrait", alt: "Barbier au travail devant un grand miroir noir" },
+    { fichier: "nuque.webp",    format: "paysage",  alt: "Finition de la nuque à la tondeuse" },
+    { fichier: "finition.webp", format: "paysage",  alt: "Le barbier remet les côtés en place avec les mains" },
+    { fichier: "miroir.webp",   format: "portrait", alt: "Client face au miroir, coupe terminée" },
+    { fichier: "sechage.webp",  format: "portrait", alt: "Séchage au sèche-cheveux" },
+    { fichier: "barbe.webp",    format: "paysage",  alt: "Client barbu, coiffage en cours" },
   ],
 
 

@@ -2,11 +2,11 @@
    FONCTIONNEMENT DU SITE
    Lit js/contenu.js et remplit la page. En temps normal, rien à modifier ici.
 
-   1. Petits outils             6. Avis Google
-   2. Coordonnées et liens      7. Horaires et « ouvert / fermé »
-   3. Grand titre               8. Formulaire de rendez-vous
-   4. Prestations               9. Menu mobile et barre d'action
-   5. Équipe et galerie        10. Données Schema.org pour Google
+   1. Petits outils             5. Avis Google
+   2. Coordonnées et liens      6. Horaires et « ouvert / fermé »
+   3. Prestations               7. Formulaire de rendez-vous
+   4. Équipe, galerie, infos    8. Menu mobile et barre d'action
+                                9. Données Schema.org pour Google
    ========================================================================== */
 (() => {
   "use strict";
@@ -158,30 +158,7 @@
   }
 
 
-  /* --------------------------------------------------------- 3. Grand titre
-     Chaque ligne est agrandie pour occuper toute la largeur de la colonne. */
-
-  const grandTitre = $("#grand-titre");
-  if (grandTitre) {
-    const lignes = [...grandTitre.children];
-    lignes.forEach((ligne, i) => {
-      if (C.grandTitre[i]) ligne.textContent = C.grandTitre[i];
-      else ligne.hidden = true;
-    });
-    const ajuster = () =>
-      lignes.filter((l) => !l.hidden).forEach((ligne) => {
-        const taille = parseFloat(getComputedStyle(ligne).fontSize);
-        const mesure = document.createRange();
-        mesure.selectNodeContents(ligne);
-        const largeurEnEm = mesure.getBoundingClientRect().width / taille;
-        // 60 au maximum, pour qu'un nom très court ne remplisse pas tout l'écran
-        if (largeurEnEm) ligne.style.setProperty("--taille", Math.min(60, 99 / largeurEnEm).toFixed(2));
-      });
-    document.fonts.ready.then(ajuster);
-  }
-
-
-  /* --------------------------------------------------------- 4. Prestations */
+  /* --------------------------------------------------------- 3. Prestations */
 
   const toutesPrestations = C.prestations.flatMap(({ liste }) => liste);
 
@@ -211,55 +188,31 @@
   );
 
 
-  /* ---------------------------------------------------- 5. Équipe et galerie */
+  /* ---------------------------------------------------- 4. Équipe, galerie, infos */
 
   $("#equipe-liste")?.append(
-    ...C.equipe.map(({ prenom, photo, specialite, texte }) =>
-      creer("li", { class: "barbier" },
-        creer("div", { class: "barbier-photo" },
-          photo
-            ? creer("img", { src: `images/equipe/${photo}`, alt: `Portrait de ${prenom}`, width: 800, height: 1000, loading: "lazy", decoding: "async" })
-            : creer("span", { class: "fondu", "aria-hidden": "true" }, prenom.charAt(0))
-        ),
-        creer("div", { class: "barbier-texte" },
-          creer("h3", {}, prenom),
-          creer("p", { class: "barbier-specialite" }, specialite),
-          creer("p", {}, texte)
-        )
+    ...C.equipe.map(({ prenom, photo, alt, specialite, texte }) =>
+      creer("li", {},
+        creer("img", { src: `images/equipe/${photo}`, alt, width: 1000, height: 667, loading: "lazy", decoding: "async" }),
+        creer("h3", {}, prenom),
+        creer("p", { class: "specialite" }, specialite),
+        creer("p", {}, texte)
       )
     )
   );
 
   $("#galerie-liste")?.append(
-    ...C.galerie.map(({ fichier, legende, alt }) =>
-      creer("li", {},
-        creer("figure", {},
-          creer("div", { class: "galerie-cadre" },
-            creer("img", { loading: "lazy", decoding: "async", src: `images/galerie/${fichier}`, alt, width: 800, height: 1000 })
-          ),
-          creer("figcaption", {}, legende)
-        )
+    ...C.galerie.map(({ fichier, format, alt }) =>
+      creer("li", { class: format },
+        creer("img", { loading: "lazy", decoding: "async", src: `images/galerie/${fichier}`, alt })
       )
     )
   );
 
-  // Le dégradé des initiales se dessine quand elles arrivent à l'écran.
-  const initiales = $$(".barbier-photo .fondu");
-  if ("IntersectionObserver" in window && initiales.length) {
-    const observateur = new IntersectionObserver((entrees) => {
-      entrees.filter((e) => e.isIntersecting).forEach((e) => {
-        e.target.classList.remove("en-attente");
-        observateur.unobserve(e.target);
-      });
-    }, { threshold: 0.4 });
-    initiales.forEach((el) => {
-      el.classList.add("en-attente");
-      observateur.observe(el);
-    });
-  }
+  $("#bon-a-savoir")?.append(...C.bonASavoir.map((ligne) => creer("li", {}, ligne)));
 
 
-  /* --------------------------------------------------------- 6. Avis Google */
+  /* --------------------------------------------------------- 5. Avis Google */
 
   const creerEtoiles = (note) =>
     creer("p", { class: "etoiles", role: "img", "aria-label": `${note} sur 5` },
@@ -284,18 +237,10 @@
         ? `${note.toLocaleString("fr-FR")} sur 5, d’après ${nombre} avis publiés sur Google.`
         : "Avis recopiés depuis notre fiche Google.";
     } else if (C.demonstration) {
-      // Emplacements vides, clairement présentés comme tels
-      $("#avis-resume").textContent = "Les vrais avis Google du salon prendront place ici.";
-      $("#avis-liste").append(
-        ...[1, 2, 3].map((n) =>
-          creer("li", { class: "avis avis-vide" },
-            creer("p", { class: "etoiles", "aria-hidden": "true" }, "★★★★★"),
-            creer("p", {}, `Emplacement de l’avis ${n}`)
-          )
-        )
-      );
+      $("#avis-resume").textContent =
+        "Cette place est gardée pour les vrais avis Google du salon, recopiés mot pour mot.";
     } else if (lienFiche || lienDonnerAvis) {
-      $("#avis-resume").textContent = "Vous sortez du fauteuil ? Dites-nous ce que vous en pensez.";
+      $("#avis-resume").textContent = "Vous êtes passé nous voir ? Un mot sur Google nous aide beaucoup.";
     } else {
       // Rien à montrer : la section et son lien de menu disparaissent.
       $("#avis").hidden = true;
@@ -304,7 +249,7 @@
   }
 
 
-  /* ---------------------------------- 7. Horaires et « ouvert / fermé » */
+  /* ---------------------------------- 6. Horaires et « ouvert / fermé » */
 
   const aujourdhui = maintenant();
 
@@ -350,7 +295,7 @@
   setInterval(afficherStatut, 60_000);
 
 
-  /* ------------------------------------------- 8. Formulaire de rendez-vous */
+  /* ------------------------------------------- 7. Formulaire de rendez-vous */
 
   const formulaire = $("#formulaire");
   if (formulaire) initialiserFormulaire();
@@ -529,7 +474,7 @@
   }
 
 
-  /* ------------------------------------- 9. Menu mobile et barre d'action */
+  /* ------------------------------------- 8. Menu mobile et barre d'action */
 
   const boutonMenu = $("#bouton-menu");
   const menu = $("#menu");
@@ -564,7 +509,7 @@
   }
 
 
-  /* ------------------------------------ 10. Données Schema.org pour Google
+  /* ------------------------------------ 9. Données Schema.org pour Google
      Le type « BarberShop » n'existe pas dans Schema.org : le bon type est
      « HairSalon », précisé par la définition Wikidata de « barbershop ». */
 

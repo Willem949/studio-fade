@@ -16,19 +16,20 @@
   <meta property="og:url" content="https://willem949.github.io/studio-fade/">
   <meta property="og:image" content="https://willem949.github.io/studio-fade/images/partage.jpg">
   <meta property="og:title" content="Studio Fade, barbier à Colombes">
-  <meta property="og:description" content="Dégradés, coupes et barbes. Avec ou sans rendez-vous.">
+  <meta property="og:description" content="Coupe, dégradé, barbe. Prenez rendez-vous ou poussez la porte.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <meta name="theme-color" content="#0c0b0a">
+  <meta name="theme-color" content="#20262a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/bowlby-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="images/accueil.webp" as="image">
   <link rel="stylesheet" href="css/style.css">
 
   <!-- Les données Schema.org du salon sont créées par js/site.js à partir de
@@ -49,11 +50,11 @@
       </button>
       <nav id="menu" class="menu" aria-label="Menu principal">
         <a href="#prestations">Tarifs</a>
+        <a href="#salon">Le salon</a>
         <a href="#equipe">L’équipe</a>
-        <a href="#galerie">Galerie</a>
-        <a href="#avis">Avis</a>
-        <a href="#infos">Horaires et accès</a>
-        <a class="menu-rdv" href="#rendez-vous">Prendre rendez-vous</a>
+        <a href="#galerie">Photos</a>
+        <a href="#infos">Horaires et adresse</a>
+        <a class="menu-rdv" href="#rendez-vous">Rendez-vous</a>
       </nav>
     </div>
   </header>
@@ -62,24 +63,18 @@
 
     <!-- ====================================================== ACCUEIL === -->
     <section id="accueil" class="accueil">
-      <div class="largeur accueil-grille">
-        <div class="accueil-texte">
-          <!-- Le grand nom vient de « grandTitre » dans js/contenu.js -->
-          <h1 id="grand-titre" class="grand-titre"><span class="ligne-large">Studio</span> <span class="ligne-haute fondu">Fade</span></h1>
-          <!-- ✏️ À MODIFIER : phrase d'accroche -->
-          <p class="accroche">Dégradés nets, barbes bien taillées. Votre barbier au centre de&nbsp;Colombes.</p>
-          <div id="accueil-boutons" class="boutons">
-            <a class="bouton bouton-plein" href="#rendez-vous">Prendre rendez-vous</a>
-            <a class="bouton bouton-contour" href="#infos" data-lien="telephone">Appeler</a>
-          </div>
-          <p class="statut" data-statut></p>
+      <!-- Photo : remplacer images/accueil.webp (paysage, 1920 × 1280 px) -->
+      <img class="accueil-photo" src="images/accueil.webp" width="1920" height="1280" fetchpriority="high"
+           alt="Dans le salon, un barbier coupe les cheveux d’un client assis sous une cape rayée rouge, blanche et bleue">
+      <div class="accueil-panneau">
+        <!-- ✏️ À MODIFIER : titre et phrase d'accroche -->
+        <h1>Votre barbier, <span class="insecable">rue Saint-Denis</span> à&nbsp;Colombes</h1>
+        <p>Coupe, dégradé, barbe. Prenez rendez-vous ou poussez la porte, le café est pour nous.</p>
+        <div id="accueil-boutons" class="boutons">
+          <a class="bouton bouton-blanc" href="#rendez-vous">Prendre rendez-vous</a>
+          <a class="bouton bouton-contour" href="#infos" data-lien="telephone">Appeler</a>
         </div>
-
-        <!-- Image détourée (fond transparent). Pour une vraie photo :
-             remplacer images/accueil.webp, portrait 800 × 1000 px. -->
-        <div class="accueil-image">
-          <img src="images/accueil.webp" alt="" width="800" height="1000" fetchpriority="high">
-        </div>
+        <p class="statut" data-statut></p>
       </div>
     </section>
 
@@ -89,62 +84,59 @@
 
     <!-- ================================================== PRESTATIONS === -->
     <!-- Prestations, durées et prix : à modifier dans js/contenu.js -->
-    <section id="prestations" class="section">
-      <div class="largeur">
-        <div class="titre-section">
-          <h2>Prestations et tarifs</h2>
-          <p>Choisissez une prestation pour préparer votre rendez-vous.</p>
+    <section id="prestations" class="tarifs">
+      <div class="largeur tarifs-grille">
+        <div class="affiche">
+          <h2>Les tarifs</h2>
+          <p class="affiche-aide">Touchez une ligne pour réserver.</p>
+          <div id="prestations-liste"></div>
         </div>
-        <div id="prestations-liste"></div>
+        <img class="tarifs-photo" src="images/coupe-ciseaux.webp" width="1300" height="867" loading="lazy"
+             alt="Coupe aux ciseaux, le peigne tenu entre les doigts">
+      </div>
+    </section>
+
+    <!-- ===================================================== LE SALON === -->
+    <section id="salon" class="salon">
+      <div class="largeur salon-grille">
+        <img class="salon-grande" src="images/salon/salon-miroir.webp" width="1500" height="1000" loading="lazy"
+             alt="Le salon vu à travers le mur cassé : un barbier, son client et les néons dans la vitre">
+        <div class="salon-texte">
+          <!-- ✏️ À MODIFIER : l'histoire du salon, avec les mots du patron -->
+          <h2>Le mur, on l’a gardé</h2>
+          <p>On a ouvert en 2019 dans une ancienne cordonnerie. Pendant les travaux, on a fait tomber une cloison et trouvé ce vieux mur derrière. On devait le refaire au propre. On a mis les miroirs dedans et on n’y a plus touché.</p>
+          <p>Depuis, il y a les habitués du samedi, les petits qui viennent avec leur père, et ceux qui passent en vitesse pour les contours. Si vous ne savez pas quoi demander, asseyez-vous, on regarde ensemble.</p>
+        </div>
+        <img class="salon-petite" src="images/salon/salon-vitrine.webp" width="667" height="1000" loading="lazy"
+             alt="Un barbier coiffe un client près de la vitrine, derrière une plante">
+        <img class="salon-moyenne" src="images/salon/salon-brushing.webp" width="1200" height="800" loading="lazy"
+             alt="Séchage d’un client aux cheveux longs attachés">
       </div>
     </section>
 
     <!-- ======================================================= ÉQUIPE === -->
     <!-- Prénoms, spécialités et photos : à modifier dans js/contenu.js -->
-    <section id="equipe" class="section section-filet">
+    <section id="equipe" class="equipe">
       <div class="largeur">
-        <div class="titre-section">
-          <h2>L’équipe</h2>
-        </div>
+        <h2>Vous serez entre de bonnes mains</h2>
         <ul id="equipe-liste" class="equipe-liste" role="list"></ul>
       </div>
     </section>
 
     <!-- ====================================================== GALERIE === -->
     <!-- Photos : à modifier dans js/contenu.js -->
-    <section id="galerie" class="section section-filet">
-      <div class="largeur">
-        <div class="titre-section">
-          <h2>Sorti du fauteuil</h2>
-          <p data-si-instagram>D’autres coupes sur <a data-lien="instagram" href="#galerie">Instagram</a>.</p>
-        </div>
-        <ul id="galerie-liste" class="galerie-liste" role="list"></ul>
-      </div>
-    </section>
-
-    <!-- ========================================================= AVIS === -->
-    <!-- Vrais avis Google : à recopier dans js/contenu.js -->
-    <section id="avis" class="section section-filet">
-      <div class="largeur">
-        <div class="titre-section">
-          <h2>Avis clients</h2>
-          <p id="avis-resume"></p>
-        </div>
-        <ul id="avis-liste" class="avis-liste" role="list"></ul>
-        <div class="boutons">
-          <a class="bouton bouton-contour" data-lien="donnerAvis" href="#avis">Donner mon avis sur Google</a>
-          <a class="lien" data-lien="ficheAvis" href="#avis">Lire tous les avis</a>
-        </div>
-      </div>
+    <section id="galerie" class="galerie">
+      <h2 class="invisible">Photos du salon et des coupes</h2>
+      <ul id="galerie-liste" class="galerie-liste" role="list"></ul>
+      <p class="largeur galerie-lien" data-si-instagram>On poste les coupes de la semaine sur <a data-lien="instagram" href="#galerie">Instagram</a>.</p>
     </section>
 
     <!-- ============================================ HORAIRES ET ACCÈS === -->
     <!-- Horaires et adresse : à modifier dans js/contenu.js -->
     <section id="infos" class="infos">
-      <div class="frange" aria-hidden="true"></div>
-      <div class="largeur infos-grille section">
+      <div class="largeur infos-grille">
         <div>
-          <h2>Horaires</h2>
+          <h2>Quand passer</h2>
           <p class="statut" data-statut></p>
           <table>
             <caption class="invisible">Horaires d’ouverture de la semaine</caption>
@@ -152,31 +144,43 @@
           </table>
         </div>
         <div>
-          <h2>Nous trouver</h2>
+          <h2>Où nous trouver</h2>
           <address>
-            <span data-texte="rue"></span><br>
-            <span data-texte="ville"></span>
+            <span data-texte="rue"></span>, <span data-texte="ville"></span>
           </address>
           <ul id="acces" class="acces"></ul>
-          <a class="bouton bouton-noir" data-lien="maps" href="#infos">Itinéraire sur Google Maps</a>
+          <a class="bouton bouton-bleu" data-lien="maps" href="#infos">Itinéraire sur Google Maps</a>
+          <h3>Bon à savoir</h3>
           <!-- ✏️ À MODIFIER si le salon ne reçoit que sur rendez-vous -->
-          <p class="sans-rdv"><strong>Avec ou sans rendez-vous.</strong> Passez quand vous voulez, on vous prend dès qu’un fauteuil se libère. Le samedi, mieux vaut réserver.</p>
+          <p><strong>Avec ou sans rendez-vous.</strong> Sans, on vous prend dès qu’un fauteuil se libère.</p>
+          <ul id="bon-a-savoir" class="puces"></ul>
+        </div>
+      </div>
+
+      <!-- Vrais avis Google : à recopier dans js/contenu.js -->
+      <div id="avis" class="largeur avis-bloc">
+        <h2>Ce que disent les clients</h2>
+        <p id="avis-resume"></p>
+        <ul id="avis-liste" class="avis-liste" role="list"></ul>
+        <div class="boutons">
+          <a class="lien" data-lien="ficheAvis" href="#avis">Lire les avis sur Google</a>
+          <a class="lien" data-lien="donnerAvis" href="#avis">Laisser un avis</a>
         </div>
       </div>
     </section>
 
     <!-- ================================================== RENDEZ-VOUS === -->
-    <section id="rendez-vous" class="section rdv">
+    <section id="rendez-vous" class="rdv">
       <div class="largeur rdv-grille">
         <div class="rdv-texte">
           <h2>Prendre rendez-vous</h2>
           <!-- Lien Planity (ou autre) : « lienReservation » dans js/contenu.js -->
           <div class="rdv-en-ligne" data-bloc="reservation">
-            <p>Voyez les créneaux libres et réservez en quelques secondes.</p>
-            <a class="bouton bouton-plein" data-lien="reservation" href="#formulaire">Réserver en ligne</a>
+            <p>Le plus rapide, c’est en ligne : vous voyez tout de suite les heures libres.</p>
+            <a class="bouton bouton-blanc" data-lien="reservation" href="#formulaire">Réserver en ligne</a>
           </div>
-          <p>Vous préférez écrire&nbsp;? Remplissez le formulaire&nbsp;: votre message s’ouvre tout prêt, il ne reste qu’à l’envoyer.</p>
-          <p>C’est pour aujourd’hui&nbsp;? Appelez le <a class="telephone" data-lien="telephone" href="#infos"><span data-texte="telephone"></span></a>.</p>
+          <p>Sinon, remplissez le formulaire. Il prépare un SMS ou un e-mail, vous n’avez plus qu’à l’envoyer, et on vous répond pour confirmer.</p>
+          <p>Pour aujourd’hui, appelez plutôt&nbsp;: <a class="telephone" data-lien="telephone" href="#infos"><span data-texte="telephone"></span></a>.</p>
         </div>
 
         <div class="rdv-carte">
@@ -216,17 +220,17 @@
               <input id="telephone" name="telephone" type="tel" autocomplete="tel" maxlength="25" aria-describedby="erreur-telephone">
               <p class="erreur" id="erreur-telephone"></p>
             </div>
-            <button class="bouton bouton-plein champ-large" type="submit">Préparer le message</button>
+            <button class="bouton bouton-rouge champ-large" type="submit">Préparer le message</button>
           </form>
 
           <!-- Affiché après validation, utile si aucune application ne s'ouvre -->
           <div id="confirmation" class="confirmation" tabindex="-1" role="status" hidden>
             <h3 id="confirmation-titre"></h3>
-            <p>Envoyez-le depuis votre messagerie. Le rendez-vous est pris dès que nous vous avons répondu.</p>
+            <p>Envoyez-le depuis votre messagerie. Le rendez-vous est pris dès qu’on vous a répondu.</p>
             <p>Rien ne s’est ouvert&nbsp;? Copiez ce message et envoyez-le à <strong id="confirmation-destinataire"></strong>.</p>
             <label class="invisible" for="confirmation-message">Votre message</label>
             <textarea id="confirmation-message" rows="10" readonly></textarea>
-            <button id="copier" class="bouton bouton-contour" type="button">Copier le message</button>
+            <button id="copier" class="bouton bouton-bleu" type="button">Copier le message</button>
           </div>
         </div>
       </div>
@@ -247,7 +251,7 @@
       </ul>
       <p class="pied-bas">
         © <span data-texte="annee"></span> <span data-texte="nom"></span>
-        <span data-demonstration hidden>Site de démonstration&nbsp;: ce salon et son équipe sont fictifs, les images sont des illustrations.</span>
+        <span data-demonstration hidden>Site de démonstration&nbsp;: ce salon et son équipe sont fictifs. Les photos montrent de vrais salons, sans lien avec Studio Fade.</span>
       </p>
     </div>
   </footer>
@@ -255,7 +259,7 @@
   <!-- Boutons toujours accessibles au pouce (téléphone uniquement) -->
   <div id="barre-action" class="barre-action cachee">
     <a class="bouton bouton-contour" data-lien="telephone" href="#infos">Appeler</a>
-    <a class="bouton bouton-plein" href="#rendez-vous">Rendez-vous</a>
+    <a class="bouton bouton-rouge" href="#rendez-vous">Rendez-vous</a>
   </div>
 
   <!-- Explication des liens pas encore configurés (démonstration) -->
