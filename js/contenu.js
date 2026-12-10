@@ -24,10 +24,10 @@ const CONTENU = {
   // La taille s'adapte seule à la longueur des mots.
   grandTitre: ["Studio", "Fade"],
 
-  // Numéro et e-mail fictifs : ils n'appartiennent à personne.
-  telephone: "06 39 98 00 92",              // bouton « Appeler »
-  mobileSms: "06 39 98 00 92",              // reçoit les demandes ; "" = pas de SMS
-  email: "contact@studio-fade.example",     // reçoit les demandes ; "" = pas d'e-mail
+  // Pour un vrai client : mettre le numéro et l'e-mail du salon.
+  telephone: "06 67 42 18 14",              // bouton « Appeler »
+  mobileSms: "06 67 42 18 14",              // reçoit les demandes ; "" = pas de SMS
+  email: "willemkraiem@gmail.com",     // reçoit les demandes ; "" = pas d'e-mail
 
   adresse: {
     rue: "Rue Saint-Denis",
